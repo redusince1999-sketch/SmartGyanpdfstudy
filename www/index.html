@@ -449,7 +449,8 @@
     }
 
     function formatBookNotesHtml(text) {
-      const lines = String(text || "").split(/?
+      const lines = String(text || "").split(/
+?
 /);
       return lines.map((line) => {
         const trimmed = line.trim();
@@ -661,7 +662,8 @@ ${pg.notes}`).join("
     }
 
     function setupTtsLines(text) {
-      tts.lines = String(text || "").split(/?
+      tts.lines = String(text || "").split(/
+?
 /).map((l) => l.trim()).filter(Boolean);
       tts.idx = 0;
       const slider = document.getElementById("ttsLineSlider");
@@ -804,7 +806,8 @@ ${escapeHtml(cur.story)}`;
         const syl = document.getElementById("aiExamSyllabusInput").value.trim();
         const exId = uid("ex");
         state.exams.push({ id: exId, name, icon: "🤖" });
-        const lines = syl.split(/?
+        const lines = syl.split(/
+?
 /).map((l) => l.trim()).filter(Boolean).slice(0, 6);
         (lines.length ? lines : ["General Studies"]).forEach((sName) => {
           state.subjects.push({ id: uid("sub"), examId: exId, name: sName.replace(/^Subject:\s*/i, ""), icon: "📘" });
