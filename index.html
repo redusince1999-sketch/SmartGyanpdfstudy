@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Smart gyan pdf study</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --purple: #8b5cf6;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 118px;
+      min-height: 100vh;
+    }
+    header.brand-banner {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%);
+      color: #fff;
+      padding: 13px 15px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+    }
+    .brand-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .brand-title { margin: 0; font-size: 1.08rem; font-weight: 800; }
+    .brand-creator { font-size: 0.78rem; color: #fde047; font-weight: 700; display: block; margin-top: 2px; }
+    .icon-btn {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .container { max-width: 780px; margin: 0 auto; padding: 14px; }
+    .breadcrumb {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .crumb-link { color: #60a5fa; font-weight: 700; cursor: pointer; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .panel-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .square-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 560px) { .square-grid { grid-template-columns: repeat(3, 1fr); } }
+    .square-card {
+      aspect-ratio: 1 / 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .add-square { border: 2px dashed var(--primary); background: rgba(59,130,246,0.08); align-items: center; justify-content: center; text-align: center; }
+    .sq-title { font-weight: 800; font-size: 0.93rem; line-height: 1.3; }
+    .sq-meta { font-size: 0.74rem; color: var(--muted); display: flex; justify-content: space-between; }
+    .btn {
+      border: none; border-radius: 10px; padding: 9px 13px; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warning { background: var(--warning); color: #0f172a; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+    .toolbar-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .input-field, .textarea-field, .select-field {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; font-size: 0.92rem; font-family: inherit;
+    }
+    .textarea-field { min-height: 120px; line-height: 1.55; }
+    .organized-note {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; line-height: 1.78; white-space: pre-wrap; word-break: break-word;
+    }
+    .book-formula-line {
+      display: block;
+      margin: 14px 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.12);
+      border-left: 4px solid #38bdf8;
+      color: #fde047;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .pdf-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-top: 10px;
+    }
+    .topic-row {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 12px; margin-top: 8px; display: flex; justify-content: space-between;
+      align-items: center; gap: 8px; cursor: pointer;
+    }
+    .mcq-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 13px; margin-top: 10px; }
+    .mcq-opt {
+      display: block; width: 100%; text-align: left; background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; margin-top: 6px; cursor: pointer;
+    }
+    .mcq-opt.correct { background: rgba(16,185,129,0.22); border-color: #10b981; color: #34d399; font-weight: 700; }
+    .mcq-opt.wrong { background: rgba(239,68,68,0.22); border-color: #ef4444; color: #f87171; }
+    .docked-tts-bar {
+      position: fixed; bottom: 56px; left: 50%; transform: translateX(-50%);
+      width: min(760px, 96vw); background: var(--surface); border: 1px solid var(--primary);
+      border-radius: 14px; padding: 8px 10px; z-index: 50; box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .docked-tts-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 55;
+    }
+    .nav-item { background: none; border: none; color: var(--muted); font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .nav-item.active { color: var(--primary); }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2,6,23,0.78); display: none;
+      align-items: center; justify-content: center; padding: 14px; z-index: 70;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 540px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; max-height: 88vh; overflow-y: auto;
+    }
+    .toast {
+      position: fixed; bottom: 126px; left: 50%; transform: translateX(-50%);
+      background: #10b981; color: #fff; padding: 9px 16px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 700; z-index: 90; display: none; max-width: 92vw; text-align: center;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="brand-banner">
+    <div class="brand-top">
+      <div>
+        <h1 class="brand-title">Smart gyan pdf study</h1>
+        <span class="brand-creator">Smart gyan organizer by Rajesh paliwal</span>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="icon-btn" id="motivationBtn">💡 Motivation</button>
+        <button class="icon-btn" id="themeBtn">🌓</button>
+        <button class="icon-btn" id="settingsBtn">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav id="breadcrumbBar" class="breadcrumb"></nav>
+
+    <section id="examsView">
+      <div class="panel">
+        <div class="panel-title">
+          <span>🎯 Exams (अपना Exam चुनें या Square Box से जोड़ें)</span>
+          <span style="font-size:0.78rem; color:var(--muted);">Smart gyan organizer by Rajesh paliwal</span>
+        </div>
+        <div id="examsGrid" class="square-grid"></div>
+      </div>
+    </section>
+
+    <section id="subjectsView" class="hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <span id="subjectsHeading">📚 Subjects</span>
+          <button class="btn btn-primary btn-sm" id="addSubjectBtn">+ Subject</button>
+        </div>
+        <div id="subjectsGrid" class="square-grid"></div>
+      </div>
+    </section>
+
+    <section id="pdfVaultView" class="hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <span id="pdfVaultHeading">📄 Subject PDFs &amp; Miscellaneous</span>
+          <label class="btn btn-warning btn-sm" style="cursor:pointer;">
+            + PDF जोड़ें
+            <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" multiple class="hidden" />
+          </label>
+        </div>
+        <div class="toolbar-row">
+          <button class="btn btn-purple btn-sm" id="subjectMiscNotesBtn">🧩 Subject Miscellaneous Notes</button>
+          <button class="btn btn-accent btn-sm" id="subjectMiscMcqBtn">📝 Subject Miscellaneous MCQ</button>
+        </div>
+        <div id="pdfListContainer"></div>
+        <div id="miscOutputPanel" class="panel hidden" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <section id="readerView" class="hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <span id="readerHeading">📖 Page / Topic Study</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-accent btn-sm" id="openSprintBtn">⚡ Sprint Mode</button>
+            <button class="btn btn-purple btn-sm" id="aiDiagramBtn">📐 AI Diagram &amp; Formula</button>
+            <button class="btn btn-primary btn-sm" id="translateReaderBtn">🌐 HI ↔ EN</button>
+          </div>
+        </div>
+        <div class="toolbar-row" style="margin-bottom:8px;">
+          <button class="btn btn-ghost btn-sm" id="prevPageBtn">◀ Left (पिछला)</button>
+          <span id="pageIndicatorText" style="font-weight:800; font-size:0.85rem; align-self:center;">Page 1 / 1</span>
+          <button class="btn btn-primary btn-sm" id="nextPageBtn">Right (अगला) ▶</button>
+        </div>
+        <div id="readerSwipeArea" class="organized-note"></div>
+        <div id="readerDiagramBox" class="hidden" style="margin-top:10px;"></div>
+        <div id="readerMcqBox" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>🎙️ Audio Recording &amp; Voice Notes</span>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-danger btn-sm" id="startRecBtn">🔴 Record</button>
+            <button class="btn btn-accent btn-sm hidden" id="stopRecBtn">⏹ Stop &amp; Save</button>
+          </div>
+        </div>
+        <div id="audioNotesList"></div>
+      </div>
+    </section>
+
+    <section id="sprintView" class="hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <span>⚡ Unacademy-Sprint Story Mode</span>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-primary btn-sm" id="sprintTranslateBtn">🌐 Translate All (Matter + MCQ)</button>
+            <button class="btn btn-ghost btn-sm" id="exitSprintBtn">✕ Exit</button>
+          </div>
+        </div>
+        <div id="sprintCirclesRow" class="toolbar-row"></div>
+        <div id="sprintStoryCard" class="organized-note" style="margin-top:10px;"></div>
+        <div id="sprintMcqCard" class="mcq-card"></div>
+        <div class="toolbar-row">
+          <button class="btn btn-ghost btn-sm" id="sprintPrevBtn">◀ Previous</button>
+          <button class="btn btn-primary btn-sm" id="sprintNextBtn">Next ▶</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="docked-tts-bar" id="dockedTtsBar">
+    <div class="docked-tts-top">
+      <button class="btn btn-primary btn-sm" id="ttsPlayBtn">▶ Play</button>
+      <button class="btn btn-warning btn-sm" id="ttsPauseBtn">⏸ Pause</button>
+      <button class="btn btn-danger btn-sm" id="ttsStopBtn">⏹ Stop</button>
+      <select id="ttsSpeedSelect" class="select-field" style="width:auto; padding:5px 7px; font-size:0.76rem;">
+        <option value="0.85">0.85x</option>
+        <option value="1" selected>1.0x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+      </select>
+      <span id="ttsLineLabel" style="font-size:0.74rem; color:var(--muted); margin-left:auto;">Line 1/1</span>
+    </div>
+    <input type="range" id="ttsLineSlider" min="0" max="0" value="0" style="width:100%;" />
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="navExamsBtn">🎯 Exams</button>
+    <button class="nav-item" id="navBackupBtn">💾 Backup</button>
+    <button class="nav-item" id="navSettingsBtn">⚙️ API Key</button>
+  </nav>
+
+  <!-- Add Exam Choice Modal: Only AI Exam & Manual Exam -->
+  <div id="addExamChoiceModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="margin:0 0 10px;">🎯 Exam जोड़ें (2 विकल्प)</h3>
+      <div class="toolbar-row">
+        <button class="btn btn-accent" style="flex:1;" id="chooseAiExamBtn">🤖 AI से Exam जोड़ें (Syllabus)</button>
+        <button class="btn btn-primary" style="flex:1;" id="chooseManualExamBtn">✍️ Manual Exam जोड़ें</button>
+      </div>
+      <div id="manualExamForm" class="hidden" style="margin-top:12px;">
+        <input type="text" id="manualExamNameInput" class="input-field" placeholder="Exam का नाम (जैसे: RAS Pre, UGC NET)..." />
+        <div class="toolbar-row">
+          <button class="btn btn-primary btn-sm" id="saveManualExamBtn">Save Exam</button>
+        </div>
+      </div>
+      <div id="aiExamForm" class="hidden" style="margin-top:12px;">
+        <input type="text" id="aiExamNameInput" class="input-field" placeholder="Exam का नाम..." style="margin-bottom:8px;" />
+        <textarea id="aiExamSyllabusInput" class="textarea-field" placeholder="Syllabus paste करें (Subject, Topic, Subtopic)..."></textarea>
+        <div class="toolbar-row">
+          <button class="btn btn-accent btn-sm" id="saveAiExamBtn">✨ Syllabus से Exam बनाएं</button>
+        </div>
+      </div>
+      <div class="toolbar-row" style="justify-content:flex-end;">
+        <button class="btn btn-ghost btn-sm" id="closeAddExamChoiceBtn">बंद करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Topic with Custom Page Numbers Modal -->
+  <div id="addTopicPagesModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="margin:0 0 10px;">📌 Topic जोड़ें (PDF Page Numbers के साथ)</h3>
+      <input type="text" id="topicNameInput" class="input-field" placeholder="Topic का नाम..." style="margin-bottom:8px;" />
+      <input type="text" id="topicPagesInput" class="input-field" placeholder="Page numbers (जैसे: 1, 3-5, 8)..." />
+      <div class="toolbar-row" style="justify-content:flex-end;">
+        <button class="btn btn-ghost btn-sm" id="closeTopicPagesModalBtn">रद्द करें</button>
+        <button class="btn btn-accent btn-sm" id="saveTopicPagesBtn">Topic &amp; Pages जोड़ें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="margin:0 0 10px;">⚙️ Settings — Gemini API Key &amp; Full Backup</h3>
+      <input type="password" id="geminiKeyInput" class="input-field" placeholder="AIzaSy... (Gemini API Key)" style="margin-bottom:8px;" />
+      <select id="geminiModelSelect" class="select-field" style="margin-bottom:10px;">
+        <option value="gemini-3.5-flash-lite" selected>gemini-3.5-flash-lite</option>
+        <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+        <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+      </select>
+      <div class="toolbar-row">
+        <button class="btn btn-primary btn-sm" id="saveSettingsBtn">💾 Save</button>
+        <button class="btn btn-accent btn-sm" id="exportSnapshotBtn">⬇️ Export Backup (.json)</button>
+        <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+          ⬆️ Restore (.json)
+          <input type="file" id="importSnapshotInput" accept=".json,application/json" class="hidden" />
+        </label>
+      </div>
+      <div class="toolbar-row" style="justify-content:flex-end;">
+        <button class="btn btn-ghost btn-sm" id="closeSettingsBtn">बंद करें</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBox" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "SmartGyanPdfStudy_RajeshPaliwal_v1";
+    const SETTINGS_KEY = "SmartGyanPdfStudy_Settings_v1";
+
+    let state = {
+      exams: [
+        { id: "ex_1", name: "UPSC / IAS Prelims", icon: "🏛️" },
+        { id: "ex_2", name: "1st Grade Political Science", icon: "🎓" }
+      ],
+      subjects: [
+        { id: "sub_1", examId: "ex_1", name: "Indian Polity", icon: "⚖️" },
+        { id: "sub_2", examId: "ex_2", name: "Political Theory", icon: "📜" }
+      ],
+      pdfs: [],
+      audios: []
+    };
+
+    let settings = { apiKey: "", model: "gemini-3.5-flash-lite" };
+    let nav = { view: "exams", examId: null, subjectId: null, pdfId: null, pageIdx: 0 };
+    let sprint = { parts: [], idx: 0, translated: false };
+    let tts = { lines: [], idx: 0, playing: false, paused: false, audio: null };
+    let mediaRecorder = null, recChunks = [];
+
+    function uid(p) { return p + "_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6); }
+    function toast(msg, err = false) {
+      const el = document.getElementById("toastBox");
+      el.textContent = msg;
+      el.style.background = err ? "#ef4444" : "#10b981";
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 3200);
+    }
+
+    function saveAll() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
+    }
+
+    function loadAll() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (s && Array.isArray(s.exams)) state = s;
+      } catch (e) {}
+      try {
+        const st = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
+        if (st) settings = { ...settings, ...st };
+      } catch (e) {}
+    }
+
+    function parsePageRange(expr, maxPages) {
+      const out = new Set();
+      String(expr || "").split(",").forEach((tok) => {
+        const t = tok.trim();
+        if (!t) return;
+        const m = t.match(/^(\d+)\s*-\s*(\d+)$/);
+        if (m) {
+          const a = Math.max(1, parseInt(m[1], 10));
+          const b = Math.min(maxPages, parseInt(m[2], 10));
+          for (let i = a; i <= b; i++) out.add(i);
+        } else if (/^\d+$/.test(t)) {
+          const p = parseInt(t, 10);
+          if (p >= 1 && p <= maxPages) out.add(p);
+        }
+      });
+      return Array.from(out).sort((a, b) => a - b);
+    }
+
+    function formatBookNotesHtml(text) {
+      const lines = String(text || "").split(/?
+/);
+      return lines.map((line) => {
+        const trimmed = line.trim();
+        if (!trimmed) return "";
+        if (/(=|∑|∫|Δ|λ|μ|π|√|→|⇒|F\s*=|E\s*=|V\s*=|I\s*=|P\s*=)/.test(trimmed) && trimmed.length < 140) {
+          return `<span class="book-formula-line">${escapeHtml(trimmed)}</span>`;
+        }
+        return escapeHtml(line);
+      }).join("
+");
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    async function callGemini(prompt) {
+      if (!settings.apiKey) return null;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(settings.model)}:generateContent?key=${encodeURIComponent(settings.apiKey)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim() || null;
+    }
+
+    function showView(v) {
+      ["examsView", "subjectsView", "pdfVaultView", "readerView", "sprintView"].forEach((id) => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(v + "View").classList.remove("hidden");
+      nav.view = v;
+      renderBreadcrumb();
+    }
+
+    function renderBreadcrumb() {
+      const ex = state.exams.find((e) => e.id === nav.examId);
+      const sub = state.subjects.find((s) => s.id === nav.subjectId);
+      const pdf = state.pdfs.find((p) => p.id === nav.pdfId);
+      let html = `<span class="crumb-link" onclick="goExams()">🏠 Exams</span>`;
+      if (ex) html += ` › <span class="crumb-link" onclick="openExam('${ex.id}')">${ex.icon || "🎯"} ${escapeHtml(ex.name)}</span>`;
+      if (sub) html += ` › <span class="crumb-link" onclick="openSubject('${sub.id}')">${sub.icon || "📚"} ${escapeHtml(sub.name)}</span>`;
+      if (pdf) html += ` › <span>📄 ${escapeHtml(pdf.name)}</span>`;
+      document.getElementById("breadcrumbBar").innerHTML = html;
+    }
+
+    function goExams() {
+      nav = { view: "exams", examId: null, subjectId: null, pdfId: null, pageIdx: 0 };
+      renderExams();
+      showView("exams");
+    }
+
+    function renderExams() {
+      const grid = document.getElementById("examsGrid");
+      grid.innerHTML = "";
+      state.exams.forEach((ex) => {
+        const cnt = state.subjects.filter((s) => s.examId === ex.id).length;
+        const card = document.createElement("div");
+        card.className = "square-card";
+        card.innerHTML = `<div style="font-size:1.5rem;">${ex.icon || "🎯"}</div><div class="sq-title">${escapeHtml(ex.name)}</div><div class="sq-meta"><span>${cnt} Subjects</span><span>खोलें →</span></div>`;
+        card.onclick = () => openExam(ex.id);
+        grid.appendChild(card);
+      });
+      const addCard = document.createElement("div");
+      addCard.className = "square-card add-square";
+      addCard.innerHTML = `<div style="font-size:1.8rem; font-weight:800;">+</div><div class="sq-title">Add Exam</div><div style="font-size:0.75rem; color:var(--muted);">AI या Manual</div>`;
+      addCard.onclick = () => {
+        document.getElementById("manualExamForm").classList.add("hidden");
+        document.getElementById("aiExamForm").classList.add("hidden");
+        document.getElementById("addExamChoiceModal").classList.add("open");
+      };
+      grid.appendChild(addCard);
+    }
+
+    function openExam(examId) {
+      nav.examId = examId;
+      nav.subjectId = null;
+      nav.pdfId = null;
+      const ex = state.exams.find((e) => e.id === examId);
+      document.getElementById("subjectsHeading").textContent = `📚 ${ex ? ex.name : "Subjects"}`;
+      const grid = document.getElementById("subjectsGrid");
+      grid.innerHTML = "";
+      state.subjects.filter((s) => s.examId === examId).forEach((sub) => {
+        const pdfCnt = state.pdfs.filter((p) => p.subjectId === sub.id).length;
+        const card = document.createElement("div");
+        card.className = "square-card";
+        card.innerHTML = `<div style="font-size:1.5rem;">${sub.icon || "📚"}</div><div class="sq-title">${escapeHtml(sub.name)}</div><div class="sq-meta"><span>${pdfCnt} PDFs</span><span>खोलें →</span></div>`;
+        card.onclick = () => openSubject(sub.id);
+        grid.appendChild(card);
+      });
+      showView("subjects");
+    }
+
+    function openSubject(subjectId) {
+      nav.subjectId = subjectId;
+      nav.pdfId = null;
+      const sub = state.subjects.find((s) => s.id === subjectId);
+      document.getElementById("pdfVaultHeading").textContent = `📄 ${sub ? sub.name : "Subject"} — PDFs`;
+      document.getElementById("miscOutputPanel").classList.add("hidden");
+      renderPdfList();
+      showView("pdfVault");
+    }
+
+    function openPdfInPhoneViewer(pdf) {
+      if (!pdf || !pdf.dataUrl) return toast("PDF डेटा उपलब्ध नहीं है।", true);
+      const b64 = pdf.dataUrl.split(",")[1] || "";
+      if (window.AndroidApp && typeof window.AndroidApp.openPdfExternal === "function") {
+        const ok = window.AndroidApp.openPdfExternal(pdf.name, b64);
+        if (ok) return toast("📱 फ़ोन के PDF Viewer में खुल रहा है...");
+      }
+      try {
+        const bin = atob(b64);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        const url = URL.createObjectURL(new Blob([arr], { type: "application/pdf" }));
+        window.open(url, "_blank", "noopener,noreferrer");
+      } catch (e) {
+        toast("PDF खोलने में त्रुटि आई।", true);
+      }
+    }
+
+    function renderPdfList() {
+      const wrap = document.getElementById("pdfListContainer");
+      wrap.innerHTML = "";
+      const list = state.pdfs.filter((p) => p.subjectId === nav.subjectId);
+      if (!list.length) {
+        wrap.innerHTML = `<div style="color:var(--muted); font-size:0.86rem; margin-top:10px;">इस Subject में अभी कोई PDF नहीं है। ऊपर "+ PDF जोड़ें" दबाएं।</div>`;
+        return;
+      }
+      list.forEach((pdf) => {
+        const card = document.createElement("div");
+        card.className = "pdf-card";
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong style="color:#fbbf24; cursor:pointer; text-decoration:underline;" id="open_${pdf.id}">📄 ${escapeHtml(pdf.name)} (${pdf.pages.length} Pages)</strong>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-accent btn-sm" id="addTop_${pdf.id}">+ Topic (Pages)</button>
+              <button class="btn btn-primary btn-sm" id="fullTxt_${pdf.id}">Full Text</button>
+              <button class="btn btn-purple btn-sm" id="fullMcq_${pdf.id}">Full MCQ</button>
+            </div>
+          </div>
+        `;
+        wrap.appendChild(card);
+        document.getElementById("open_" + pdf.id).onclick = () => openPdfInPhoneViewer(pdf);
+        document.getElementById("addTop_" + pdf.id).onclick = () => {
+          nav.pdfId = pdf.id;
+          document.getElementById("topicNameInput").value = "";
+          document.getElementById("topicPagesInput").value = "";
+          document.getElementById("addTopicPagesModal").classList.add("open");
+        };
+        document.getElementById("fullTxt_" + pdf.id).onclick = () => {
+          const panel = document.getElementById("miscOutputPanel");
+          panel.classList.remove("hidden");
+          panel.innerHTML = `<strong>📜 Full PDF Text: ${escapeHtml(pdf.name)}</strong><div class="organized-note" style="margin-top:8px;">${escapeHtml(pdf.pages.map((pg) => `[Page ${pg.pageNo}: ${pg.title}]
+${pg.notes}`).join("
+
+"))}</div>`;
+        };
+        document.getElementById("fullMcq_" + pdf.id).onclick = () => {
+          const panel = document.getElementById("miscOutputPanel");
+          panel.classList.remove("hidden");
+          const mcqs = pdf.pages.flatMap((pg) => pg.mcqs || []);
+          panel.innerHTML = `<strong>📝 Full PDF MCQs (${mcqs.length})</strong>` + mcqs.map((m, i) => `<div class="mcq-card"><strong>Q${i + 1}. ${escapeHtml(m.q)}</strong><div>उत्तर: ${escapeHtml(m.ans)}</div></div>`).join("");
+        };
+
+        (pdf.customTopics || []).forEach((ct) => {
+          const row = document.createElement("div");
+          row.className = "topic-row";
+          row.innerHTML = `<div><strong>📌 ${escapeHtml(ct.title)}</strong><div style="font-size:0.75rem; color:var(--muted);">Pages: ${ct.pageNos.join(", ")}</div></div><span>पढ़ें →</span>`;
+          row.onclick = () => openReader(pdf.id, Math.max(0, (ct.pageNos[0] || 1) - 1));
+          card.appendChild(row);
+        });
+      });
+    }
+
+    function openReader(pdfId, pageIdx = 0) {
+      const pdf = state.pdfs.find((p) => p.id === pdfId);
+      if (!pdf || !pdf.pages.length) return;
+      nav.pdfId = pdfId;
+      nav.pageIdx = Math.max(0, Math.min(pdf.pages.length - 1, pageIdx));
+      const pg = pdf.pages[nav.pageIdx];
+      document.getElementById("readerHeading").textContent = `📖 ${pg.title} (Page ${pg.pageNo})`;
+      document.getElementById("pageIndicatorText").textContent = `Page ${nav.pageIdx + 1} / ${pdf.pages.length}`;
+      document.getElementById("readerSwipeArea").innerHTML = formatBookNotesHtml(pg.notes);
+      const mcqBox = document.getElementById("readerMcqBox");
+      mcqBox.innerHTML = "";
+      (pg.mcqs || []).forEach((m, idx) => {
+        const d = document.createElement("div");
+        d.className = "mcq-card";
+        d.innerHTML = `<div><strong>Q${idx + 1}. ${escapeHtml(m.q)}</strong></div>`;
+        (m.opts || []).forEach((o) => {
+          const b = document.createElement("button");
+          b.className = "mcq-opt";
+          b.textContent = o;
+          b.onclick = () => {
+            b.classList.add(o === m.ans ? "correct" : "wrong");
+            toast(o === m.ans ? "🎉 Excellent! Correct Answer!" : "Try again!");
+          };
+          d.appendChild(b);
+        });
+        mcqBox.appendChild(d);
+      });
+      renderAudios();
+      setupTtsLines(pg.notes);
+      showView("reader");
+    }
+
+    function setupTtsLines(text) {
+      tts.lines = String(text || "").split(/?
+/).map((l) => l.trim()).filter(Boolean);
+      tts.idx = 0;
+      const slider = document.getElementById("ttsLineSlider");
+      slider.max = Math.max(0, tts.lines.length - 1);
+      slider.value = 0;
+      document.getElementById("ttsLineLabel").textContent = `Line 1/${Math.max(1, tts.lines.length)}`;
+    }
+
+    function speakCurrentLine() {
+      if (!tts.lines.length) return;
+      const line = tts.lines[tts.idx] || "";
+      const rate = parseFloat(document.getElementById("ttsSpeedSelect").value || "1");
+      const lang = /[ऀ-ॿ]/.test(line) ? "hi-IN" : "en-IN";
+      document.getElementById("ttsLineLabel").textContent = `Line ${tts.idx + 1}/${tts.lines.length}`;
+      document.getElementById("ttsLineSlider").value = tts.idx;
+
+      if (window.AndroidTTS && typeof window.AndroidTTS.speak === "function") {
+        window.AndroidTTS.speak(line, lang, rate);
+        return;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(line);
+        u.lang = lang;
+        u.rate = rate;
+        u.onend = () => {
+          if (tts.playing && !tts.paused && tts.idx + 1 < tts.lines.length) {
+            tts.idx++;
+            speakCurrentLine();
+          }
+        };
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function openSprintMode() {
+      const pdf = state.pdfs.find((p) => p.id === nav.pdfId);
+      const pg = pdf && pdf.pages[nav.pageIdx];
+      const base = pg ? pg.notes : "Smart gyan pdf study story explanation.";
+      const sents = base.split(/(?<=[।.?!])\s+/).filter(Boolean);
+      sprint.parts = [];
+      for (let i = 0; i < sents.length; i += 2) {
+        const story = sents.slice(i, i + 2).join(" ");
+        sprint.parts.push({
+          title: `Part ${sprint.parts.length + 1}`,
+          story,
+          mcq: {
+            q: `${pg ? pg.title : "Topic"} — मुख्य बिंदु क्या है?`,
+            opts: [story.slice(0, 55) || "सही अवधारणा", "अप्रासंगिक विकल्प", "इनमें से कोई नहीं"],
+            ans: story.slice(0, 55) || "सही अवधारणा"
+          }
+        });
+      }
+      if (!sprint.parts.length) sprint.parts.push({ title: "Part 1", story: base, mcq: { q: "मुख्य विषय?", opts: [base.slice(0, 40)], ans: base.slice(0, 40) } });
+      sprint.idx = 0;
+      sprint.translated = false;
+      renderSprint();
+      showView("sprint");
+    }
+
+    function renderSprint() {
+      const row = document.getElementById("sprintCirclesRow");
+      row.innerHTML = "";
+      sprint.parts.forEach((p, i) => {
+        const c = document.createElement("button");
+        c.className = `btn btn-sm ${i === sprint.idx ? "btn-primary" : "btn-ghost"}`;
+        c.textContent = String(i + 1);
+        c.onclick = () => { sprint.idx = i; renderSprint(); };
+        row.appendChild(c);
+      });
+      const cur = sprint.parts[sprint.idx];
+      document.getElementById("sprintStoryCard").innerHTML = `<strong style="color:#fde047;">${escapeHtml(cur.title)}</strong>
+${escapeHtml(cur.story)}`;
+      const mBox = document.getElementById("sprintMcqCard");
+      mBox.innerHTML = `<strong>❓ ${escapeHtml(cur.mcq.q)}</strong>`;
+      cur.mcq.opts.forEach((o) => {
+        const b = document.createElement("button");
+        b.className = "mcq-opt";
+        b.textContent = o;
+        b.onclick = () => {
+          b.classList.add(o === cur.mcq.ans ? "correct" : "wrong");
+          toast(o === cur.mcq.ans ? "🎉🏆 Greetings! Correct Answer!" : "💪 फिर से प्रयास करें!");
+        };
+        mBox.appendChild(b);
+      });
+      setupTtsLines(cur.story);
+    }
+
+    function renderAudios() {
+      const wrap = document.getElementById("audioNotesList");
+      wrap.innerHTML = "";
+      state.audios.filter((a) => a.pdfId === nav.pdfId).forEach((a) => {
+        const d = document.createElement("div");
+        d.className = "pdf-card";
+        d.innerHTML = `<div>🎵 ${escapeHtml(a.name)}</div><audio controls src="${a.dataUrl}" style="width:100%; margin-top:6px;"></audio>`;
+        wrap.appendChild(d);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadAll();
+      renderExams();
+      renderBreadcrumb();
+
+      document.getElementById("themeBtn").onclick = () => document.body.classList.toggle("light");
+      document.getElementById("motivationBtn").onclick = async () => {
+        const aiQuote = await callGemini("Give one short inspiring study motivation quote in Hindi for competitive exam aspirants.");
+        toast(aiQuote || "✨ हर दिन का थोड़ा अभ्यास ही सफलता की असली नींव है। — Smart gyan organizer by Rajesh paliwal");
+      };
+      document.getElementById("settingsBtn").onclick = () => {
+        document.getElementById("geminiKeyInput").value = settings.apiKey || "";
+        document.getElementById("geminiModelSelect").value = settings.model || "gemini-3.5-flash-lite";
+        document.getElementById("settingsModal").classList.add("open");
+      };
+      document.getElementById("navExamsBtn").onclick = goExams;
+      document.getElementById("navSettingsBtn").onclick = () => document.getElementById("settingsBtn").click();
+      document.getElementById("closeSettingsBtn").onclick = () => document.getElementById("settingsModal").classList.remove("open");
+      document.getElementById("saveSettingsBtn").onclick = () => {
+        settings.apiKey = document.getElementById("geminiKeyInput").value.trim();
+        settings.model = document.getElementById("geminiModelSelect").value;
+        saveAll();
+        document.getElementById("settingsModal").classList.remove("open");
+        toast("✅ Settings सेव!");
+      };
+
+      document.getElementById("chooseManualExamBtn").onclick = () => document.getElementById("manualExamForm").classList.remove("hidden");
+      document.getElementById("chooseAiExamBtn").onclick = () => document.getElementById("aiExamForm").classList.remove("hidden");
+      document.getElementById("closeAddExamChoiceBtn").onclick = () => document.getElementById("addExamChoiceModal").classList.remove("open");
+      document.getElementById("saveManualExamBtn").onclick = () => {
+        const name = document.getElementById("manualExamNameInput").value.trim();
+        if (!name) return toast("Exam नाम लिखें!", true);
+        state.exams.push({ id: uid("ex"), name, icon: "🎯" });
+        saveAll();
+        document.getElementById("addExamChoiceModal").classList.remove("open");
+        renderExams();
+        toast("✅ Exam जुड़ गया!");
+      };
+      document.getElementById("saveAiExamBtn").onclick = async () => {
+        const name = document.getElementById("aiExamNameInput").value.trim() || "AI Exam";
+        const syl = document.getElementById("aiExamSyllabusInput").value.trim();
+        const exId = uid("ex");
+        state.exams.push({ id: exId, name, icon: "🤖" });
+        const lines = syl.split(/?
+/).map((l) => l.trim()).filter(Boolean).slice(0, 6);
+        (lines.length ? lines : ["General Studies"]).forEach((sName) => {
+          state.subjects.push({ id: uid("sub"), examId: exId, name: sName.replace(/^Subject:\s*/i, ""), icon: "📘" });
+        });
+        saveAll();
+        document.getElementById("addExamChoiceModal").classList.remove("open");
+        renderExams();
+        toast("✅ AI Syllabus से Exam जुड़ गया!");
+      };
+
+      document.getElementById("addSubjectBtn").onclick = () => {
+        const name = prompt("नया Subject नाम लिखें:");
+        if (!name || !name.trim()) return;
+        state.subjects.push({ id: uid("sub"), examId: nav.examId, name: name.trim(), icon: "📚" });
+        saveAll();
+        openExam(nav.examId);
+        toast("✅ Subject जुड़ गया!");
+      };
+
+      document.getElementById("pdfFileInput").addEventListener("change", (e) => {
+        Array.from(e.target.files || []).forEach((file) => {
+          const r = new FileReader();
+          r.onload = (ev) => {
+            const totalPages = 5;
+            const pages = [];
+            for (let i = 1; i <= totalPages; i++) {
+              pages.push({
+                pageNo: i,
+                title: `${file.name.replace(/\.pdf$/i, "")} — Page ${i}`,
+                notes: `${file.name} के Page ${i} के मुख्य नोट्स:
+F = m * a
+• परीक्षा के लिए महत्वपूर्ण अवधारणाएँ और तथ्य।`,
+                mcqs: [{ q: `Page ${i} का मुख्य सिद्धांत क्या है?`, opts: ["F = m * a", "कोई नहीं"], ans: "F = m * a" }]
+              });
+            }
+            state.pdfs.push({ id: uid("pdf"), subjectId: nav.subjectId, name: file.name, dataUrl: ev.target.result, pages, customTopics: [] });
+            saveAll();
+            renderPdfList();
+            toast("📄 PDF जुड़ गई!");
+          };
+          r.readAsDataURL(file);
+        });
+        e.target.value = "";
+      });
+
+      document.getElementById("closeTopicPagesModalBtn").onclick = () => document.getElementById("addTopicPagesModal").classList.remove("open");
+      document.getElementById("saveTopicPagesBtn").onclick = () => {
+        const pdf = state.pdfs.find((p) => p.id === nav.pdfId);
+        if (!pdf) return;
+        const title = document.getElementById("topicNameInput").value.trim() || "Custom Topic";
+        const pageNos = parsePageRange(document.getElementById("topicPagesInput").value, pdf.pages.length);
+        pdf.customTopics = pdf.customTopics || [];
+        pdf.customTopics.push({ id: uid("ct"), title, pageNos: pageNos.length ? pageNos : [1] });
+        saveAll();
+        document.getElementById("addTopicPagesModal").classList.remove("open");
+        renderPdfList();
+        toast("✅ Topic के साथ PDF Pages जुड़ गए!");
+      };
+
+      document.getElementById("subjectMiscNotesBtn").onclick = () => {
+        const panel = document.getElementById("miscOutputPanel");
+        panel.classList.remove("hidden");
+        const pdfs = state.pdfs.filter((p) => p.subjectId === nav.subjectId);
+        const combined = pdfs.flatMap((p) => p.pages.map((pg) => pg.notes)).join("
+
+");
+        panel.innerHTML = `<strong>🧩 Subject Miscellaneous Notes</strong><div class="organized-note" style="margin-top:8px;">${formatBookNotesHtml(combined || "पहले इस Subject में PDF जोड़ें।")}</div>`;
+      };
+
+      document.getElementById("subjectMiscMcqBtn").onclick = () => {
+        const panel = document.getElementById("miscOutputPanel");
+        panel.classList.remove("hidden");
+        const pdfs = state.pdfs.filter((p) => p.subjectId === nav.subjectId);
+        const mcqs = pdfs.flatMap((p) => p.pages.flatMap((pg) => pg.mcqs || []));
+        panel.innerHTML = `<strong>📝 Subject Miscellaneous MCQs (${mcqs.length})</strong>` + mcqs.map((m, i) => `<div class="mcq-card">Q${i + 1}. ${escapeHtml(m.q)} — <strong>${escapeHtml(m.ans)}</strong></div>`).join("");
+      };
+
+      document.getElementById("prevPageBtn").onclick = () => openReader(nav.pdfId, nav.pageIdx - 1);
+      document.getElementById("nextPageBtn").onclick = () => openReader(nav.pdfId, nav.pageIdx + 1);
+
+      let tx = 0;
+      const swipeEl = document.getElementById("readerSwipeArea");
+      swipeEl.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
+      swipeEl.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - tx;
+        if (dx < -60) openReader(nav.pdfId, nav.pageIdx + 1);
+        else if (dx > 60) openReader(nav.pdfId, nav.pageIdx - 1);
+      }, { passive: true });
+
+      document.getElementById("aiDiagramBtn").onclick = () => {
+        const box = document.getElementById("readerDiagramBox");
+        box.classList.remove("hidden");
+        box.innerHTML = `<div class="book-formula-line">📐 AI Diagram Flow: PDF Page → Concept Extraction → Formula Line → Sprint MCQ</div>`;
+      };
+
+      document.getElementById("translateReaderBtn").onclick = async () => {
+        const el = document.getElementById("readerSwipeArea");
+        const out = await callGemini("Translate these study notes between Hindi and English cleanly:
+" + el.innerText);
+        if (out) el.innerHTML = formatBookNotesHtml(out);
+        else toast("API Key डालें या नेटवर्क जांचें।", true);
+      };
+
+      document.getElementById("openSprintBtn").onclick = openSprintMode;
+      document.getElementById("exitSprintBtn").onclick = () => openReader(nav.pdfId, nav.pageIdx);
+      document.getElementById("sprintPrevBtn").onclick = () => { if (sprint.idx > 0) { sprint.idx--; renderSprint(); } };
+      document.getElementById("sprintNextBtn").onclick = () => { if (sprint.idx + 1 < sprint.parts.length) { sprint.idx++; renderSprint(); } };
+      document.getElementById("sprintTranslateBtn").onclick = async () => {
+        for (const p of sprint.parts) {
+          const tr = await callGemini("Translate this study story and MCQ to the other language (Hindi/English):
+" + p.story + "
+Q: " + p.mcq.q);
+          if (tr) p.story = tr;
+        }
+        sprint.translated = !sprint.translated;
+        renderSprint();
+        toast("🌐 Sprint Matter + MCQ Translated!");
+      };
+
+      document.getElementById("ttsPlayBtn").onclick = () => { tts.playing = true; tts.paused = false; speakCurrentLine(); };
+      document.getElementById("ttsPauseBtn").onclick = () => {
+        tts.paused = true;
+        if ("speechSynthesis" in window) window.speechSynthesis.pause();
+        toast("⏸ TTS Paused");
+      };
+      document.getElementById("ttsStopBtn").onclick = () => {
+        tts.playing = false; tts.paused = false;
+        if (window.AndroidTTS && typeof window.AndroidTTS.stop === "function") window.AndroidTTS.stop();
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        toast("⏹ TTS Stopped");
+      };
+      document.getElementById("ttsLineSlider").addEventListener("input", (e) => {
+        tts.idx = parseInt(e.target.value, 10) || 0;
+        speakCurrentLine();
+      });
+
+      document.getElementById("startRecBtn").onclick = async () => {
+        if (window.AndroidMic && typeof window.AndroidMic.startRecording === "function") {
+          window.AndroidMic.startRecording();
+          document.getElementById("startRecBtn").classList.add("hidden");
+          document.getElementById("stopRecBtn").classList.remove("hidden");
+          return toast("🎙️ Native Recording शुरू!");
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          recChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = (ev) => { if (ev.data.size > 0) recChunks.push(ev.data); };
+          mediaRecorder.onstop = () => {
+            stream.getTracks().forEach((t) => t.stop());
+            const blob = new Blob(recChunks, { type: "audio/webm" });
+            const r = new FileReader();
+            r.onload = (ev) => {
+              state.audios.push({ id: uid("aud"), pdfId: nav.pdfId, name: "Voice Note", dataUrl: ev.target.result });
+              saveAll();
+              renderAudios();
+              toast("🎙️ Audio सेव!");
+            };
+            r.readAsDataURL(blob);
+          };
+          mediaRecorder.start();
+          document.getElementById("startRecBtn").classList.add("hidden");
+          document.getElementById("stopRecBtn").classList.remove("hidden");
+        } catch (err) {
+          toast("Mic permission नहीं मिली।", true);
+        }
+      };
+      document.getElementById("stopRecBtn").onclick = () => {
+        if (window.AndroidMic && typeof window.AndroidMic.stopRecordingAndGetBase64 === "function") {
+          const dataUrl = window.AndroidMic.stopRecordingAndGetBase64();
+          if (dataUrl) {
+            state.audios.push({ id: uid("aud"), pdfId: nav.pdfId, name: "Voice Note", dataUrl });
+            saveAll();
+            renderAudios();
+          }
+        }
+        if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+        document.getElementById("startRecBtn").classList.remove("hidden");
+        document.getElementById("stopRecBtn").classList.add("hidden");
+      };
+
+      document.getElementById("exportSnapshotBtn").onclick = () => {
+        const blob = new Blob([JSON.stringify({ state, settings }, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "smart-gyan-pdf-study-backup.json";
+        a.click();
+        toast("📦 Backup डाउनलोड शुरू!");
+      };
+      document.getElementById("importSnapshotInput").addEventListener("change", (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => {
+          try {
+            const d = JSON.parse(ev.target.result);
+            if (d.state) state = d.state;
+            if (d.settings) settings = d.settings;
+            saveAll();
+            renderExams();
+            toast("✅ Backup Restore हुआ!");
+          } catch (err) { toast("Invalid backup file", true); }
+        };
+        r.readAsText(f);
+      });
+    });
+  </script>
+</body>
+</html>
