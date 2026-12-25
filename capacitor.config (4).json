@@ -1,0 +1,8 @@
+{
+  "appId": "com.smartgyan.pdfstudy",
+  "appName": "Smart gyan pdf study",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
